@@ -1,0 +1,203 @@
+📌 Priority Task Manager
+📝 Project Overview
+
+The Priority Task Manager is a simple web-based application designed to help users manage their daily tasks effectively. The system allows users to register an account, log in securely, and manage tasks based on their priority levels.
+
+This project is a beginner-friendly management system that demonstrates how to build a full-stack web application using:
+
+Flask (Python) for backend logic,
+
+SQLite for data storage, and
+
+HTML & CSS for the frontend interface.
+
+By focusing on task management, this project provides a practical example of CRUD (Create, Read, Update, Delete) operations and user authentication.
+
+🎯 Objectives
+
+✅ Provide a lightweight task management system.
+
+✅ Implement user authentication (Register & Login).
+
+✅ Allow users to add, view, and delete tasks.
+
+✅ Sort tasks by priority (High → Medium → Low) for better productivity.
+
+✅ Showcase a beginner-friendly project using Python + Web technologies.
+
+
+🚀 Features
+
+User Authentication
+
+Register a new account
+
+Login securely
+
+Session-based authentication
+
+Task Management
+
+Add tasks with a title, description, and priority
+
+Tasks automatically sorted by priority
+
+Delete tasks when completed
+
+Priority Levels
+
+🔴 High (1)
+
+🟡 Medium (2)
+
+🟢 Low (3)
+
+🛠️ Technology Stack
+Layer	Technology Used	Purpose
+Backend	Python (Flask)	Handles routes, user auth, task management
+Database	SQLite	Stores user and task data
+Frontend	HTML, CSS (Bootstrap)	User interface for login, registration, and task dashboard
+
+
+Implementation Details
+🔹 1. Backend (Flask – Python)
+
+The backend is powered by Flask, a lightweight Python web framework.
+
+📌 Flask Modules Used
+
+flask → Core web framework.
+
+Flask → Creates the app instance.
+
+render_template → Loads HTML templates.
+
+request → Handles form data (POST/GET).
+
+redirect & url_for → Navigation between pages.
+
+session → Stores login state (keeps track of logged-in users).
+
+sqlite3 → Manages SQLite database (for users & tasks).
+
+hashlib → Provides SHA-256 hashing for secure password storage.
+
+🔹 2. Database (SQLite)
+
+Database file → users.db
+
+Two tables:
+
+users → Stores registered users (id, username, password_hash)
+
+tasks → Stores tasks linked to users (id, user_id, title, description, priority)
+
+SQL is used with sqlite3 in Python for CRUD operations:
+
+INSERT → New user or task
+
+SELECT → Retrieve tasks for the logged-in user
+
+DELETE → Remove task
+
+JOIN → Connect users and tasks
+
+🔹 3. Main Functions in app.py
+
+Here’s a breakdown:
+
+1. User Authentication
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    # Handles user registration
+
+
+Accepts username + password via POST.
+
+Password hashed with hashlib.sha256().
+
+Inserts into users table.
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    # Handles user login
+
+
+Accepts credentials.
+
+Hashes password and checks against DB.
+
+If valid → saves user_id in session.
+
+@app.route("/logout")
+def logout():
+    # Ends user session
+
+
+Clears session data.
+
+2. Task Management
+@app.route("/", methods=["GET", "POST"])
+def index():
+    # Homepage (dashboard) - shows tasks
+
+
+If logged in:
+
+GET → Fetch tasks from DB ordered by priority.
+
+POST → Add new task to DB (with title, description, priority).
+
+@app.route("/delete/<int:task_id>")
+def delete(task_id):
+    # Deletes a task by ID
+
+
+Removes task from DB for the logged-in user.
+
+🔹 4. Frontend (HTML + CSS)
+📌 Templates (templates/)
+
+register.html → Form for user registration
+
+login.html → Form for user login
+
+index.html → Task dashboard (view, add, delete tasks)
+
+📌 Static (static/style.css)
+
+Contains custom styles (colors, layout).
+
+Bootstrap CDN can be used for responsive UI.
+
+🔹 5. Flow of Execution
+
+Start app → Run app.py → Flask starts server.
+
+Register/Login → Stored in SQLite DB.
+
+Dashboard (index.html) → Displays tasks sorted by priority.
+
+Add Task → Submits form (POST request), inserts into DB.
+
+Delete Task → Calls /delete/<task_id>, removes task.
+
+Logout → Ends session, user returned to login page.
+
+🔑 Summary
+
+Modules Used:
+
+flask, sqlite3, hashlib
+
+Main Functions:
+
+register(), login(), logout() → Authentication
+
+index() → Task management (Add & View)
+
+delete() → Delete tasks
+
+Frontend:
+
+HTML + CSS templates with Flask’s render_template
